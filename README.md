@@ -1,9 +1,30 @@
-# Find-Repo-Githab
+# GitHub Repository Finder
 
-Приложение на чистом JavaScript без использования сторонних библиотек, которое будет работать с общедоступным API GitHub и представлять собой список репозиториев.
+A dependency-free GitHub API explorer with debounced search and a lightweight saved-repository comparison list.
 
-Фронт состоит из двух элементов, расположенных на странице - поля ввода с автодополнением (автокомплита) и списка репозиториев:
+## Highlights
 
-Автокомплит запрашивает данные о репозиториях через API GitHub, каждый раз, когда пользователь обновляет значение поля ввода и выводить их в выпадающем меню прямо под собой.
+- debounced repository search through the public GitHub API;
+- cancellation of stale requests with `AbortController`;
+- explicit loading, empty, duplicate, rate-limit and error states;
+- safe DOM rendering without injecting API content as HTML;
+- accessible labels, live status announcements and keyboard-friendly actions;
+- responsive interface built with plain CSS.
 
-Список репозиториев отображает добавленные с помощью автокомплита репозитории.
+## Stack
+
+JavaScript · GitHub REST API · HTML · CSS · GitHub Actions
+
+## Run locally
+
+Open `index.html` through any static server, for example:
+
+```bash
+npx serve .
+```
+
+Validate JavaScript syntax:
+
+```bash
+node --check script.js
+```
