@@ -1,15 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Document</title>
-</head>
-<body>
-    <div id="app"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Search GitHub repositories and keep a short comparison list." />
+    <link rel="stylesheet" href="style.css" />
+    <title>GitHub Repository Finder</title>
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">GitHub API explorer</p>
+        <h1>Find repositories worth exploring</h1>
+        <p>Search by name, review the essentials and save useful repositories to a comparison list.</p>
+      </header>
 
-<script src="script.js"></script>
-</body>
+      <section class="search" aria-labelledby="search-title">
+        <h2 id="search-title">Repository search</h2>
+        <label for="repository-query">Repository name</label>
+        <input id="repository-query" type="search" placeholder="Try: react, vite, accessibility…" autocomplete="off" aria-controls="suggestions" />
+        <p id="search-status" class="status" role="status" aria-live="polite">Enter at least two characters.</p>
+        <ul id="suggestions" class="suggestions" aria-label="Search suggestions"></ul>
+      </section>
+
+      <section class="saved" aria-labelledby="saved-title">
+        <div class="section-heading">
+          <h2 id="saved-title">Saved repositories</h2>
+          <span id="saved-count" class="count">0 saved</span>
+        </div>
+        <ul id="saved-repositories" class="repository-list"></ul>
+      </section>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
 </html>
