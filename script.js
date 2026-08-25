@@ -112,7 +112,7 @@ const searchRepositories = async () => {
     });
 
     if (!response.ok) {
-      throw new Error(response.status === 403 ? 'GitHub rate limit reached. Try again later.' : 'Search is temporarily unavailable.');
+      throw new Error((response.status === 403 || response.status === 429) ? 'GitHub rate limit reached. Try again later.' : 'Search is temporarily unavailable.');
     }
 
     const data = await response.json();
